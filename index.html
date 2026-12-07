@@ -179,7 +179,7 @@ textarea#input::placeholder { color: #6b625b; }
   .panes { grid-template-columns: 1fr; }
   .pane { min-height: 0; padding: 10px 14px 6px; }
   .pane-out { border-left: 0; border-top: 1px solid var(--line); }
-  textarea#input { flex: 0 0 auto; height: 112px; min-height: 112px; font-size: 16px; }
+  textarea#input { flex: 0 0 auto; height: 128px; min-height: 128px; font-size: 16px; }
   .out-body { min-height: 84px; }
   .out-body p { font-size: 16.5px; }
 }
@@ -284,6 +284,7 @@ textarea#input::placeholder { color: #6b625b; }
 .btn-line:hover { color: var(--ink); border-color: var(--line-2); }
 
 @media (max-width: 600px) {
+  .ex-list button:nth-child(4) { display: none; }
   .row-desc { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
   .row-tag { display: none; }
 }
@@ -578,7 +579,7 @@ footer p { margin: 0 0 4px; font-size: 11.5px; color: var(--faint); line-height:
      뒤 규칙이 건드리지 않게 합니다.
      =========================================================== */
   const RULES = [
-    { k: '안녕하세요|안녕하십니까|안녕하세용', note: '인사 뒤에 ‘어?’를 붙입니다',
+    { k: '안녕하세요|안녕하십니까|안녕하세용', note: '케인 특유의 인사 말투',
       to: ['안녕하세요~', '안녕하세요~', '안녕하세요? 어? 어...'] },
     { k: '(?:대단히|정말|진짜)\\s*감사합니다|감사합니다|감사해요|고맙습니다|고마워요|감사드립니다', note: '‘왕-’을 붙이면 최고급 감사',
       to: [null, '왕감사', '왕감사!'] },
