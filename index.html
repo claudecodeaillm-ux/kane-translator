@@ -228,6 +228,12 @@ textarea#input::placeholder { color: #6b625b; }
 }
 .chip:hover { border-color: var(--line-2); }
 .chip .cat { color: var(--faint); font-weight: 500; font-size: 11.5px; }
+.rule-note {
+  margin: 12px 0 0; padding: 9px 12px; border-radius: 10px;
+  border: 1px solid rgba(248,147,95,.32); background: rgba(248,147,95,.09);
+  font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.5;
+}
+.rule-note span { display: block; margin-top: 2px; font-size: 12px; font-weight: 500; color: var(--faint); }
 .muted { color: var(--faint); font-size: 13.5px; margin: 12px 0 0; }
 
 /* ---------- 사전 ---------- */
@@ -470,6 +476,20 @@ footer p { margin: 0 0 4px; font-size: 11.5px; color: var(--faint); line-height:
         <div><dt>왕-</dt><dd>크고 좋은 것 앞에 붙입니다. 왕감사, 왕도네, 왕만원.</dd></div>
         <div><dt>안 ~</dt><dd>부정어를 앞에 붙여 억지 부정형을 만듭니다. 죄송합니다 → 안 죄송해.</dd></div>
         <div><dt>~탱이 · ~쟁이</dt><dd>얕잡아 부르는 말. 할아버지 → 할아방탱이, 그지 → 그지탱이.</dd></div>
+        <div><dt>코 → -3000</dt><dd>코 한 글자는 -3000원. 연속이면 곱절이라 코코볼 → -6000볼, 코카콜라 → -3000카-3000라. 반대 방향에서도 -6000볼을 코코볼로 풀어 줍니다. (코딩·코트처럼 밈과 상관없는 단어는 그대로 둡니다.)</dd></div>
+        <div><dt>○○님 → ○○(끝글자)님</dt><dd>‘케인인님’ 한판 해요에서 시작된 작명법. 스틱 → 스틱틱님, 의자 → 의자자님, 곰팡이 → 곰팡팡님, 바퀴벌레 → 바퀴퀴님.</dd></div>
+        <div><dt>두 글자 약칭</dt><dd>긴 말을 제멋대로 두 글자로 줄입니다. 너무 힘듦 → 넘힘, 다시 도전 → 다도.</dd></div>
+        <div><dt>몬더그린</dt><dd>들리는 대로 바꿔 부르는 말. 가나다 → 고노도, 금지 → 검지, 드로우 게임 → 드러운 케인.</dd></div>
+      </dl>
+
+      <h2>숫자로 말하는 밈</h2>
+      <dl class="rules-def">
+        <div><dt>-3000 · -6000</dt><dd>코 한 글자에 3000원씩 깎입니다. 코코볼은 -6000볼, 코카콜라는 -3000카-3000라. 도네가 마이너스면 오히려 돈을 내라고 합니다.</dd></div>
+        <div><dt>37분</dt><dd>자리를 비우면 나오는 숫자. 화장실에 37분 다녀온 사건에서 왔습니다.</dd></div>
+        <div><dt>마하 9</dt><dd>빠르다의 대명사. ‘집 다녀오기: 마하 9’ 자막에서 나왔습니다.</dd></div>
+        <div><dt>300명</dt><dd>‘오늘 장사 끝! 300명 빼고 다 나가!’ 평균 시청자가 300명이던 시절의 마무리 멘트입니다.</dd></div>
+        <div><dt>개헌</dt><dd>3선에서 판수를 늘려 가는 것. 11선 이상은 ‘11수’라고도 합니다.</dd></div>
+        <div><dt>3개월</dt><dd>구독자 닉네임에 코가 들어가면 1글자당 3개월을 빼고 안감사·안뽕뽕이 됩니다.</dd></div>
       </dl>
 
       <h2>강도</h2>
@@ -581,6 +601,8 @@ footer p { margin: 0 0 4px; font-size: 11.5px; color: var(--faint); line-height:
   const RULES = [
     { k: '안녕하세요|안녕하십니까|안녕하세용', note: '케인 특유의 인사 말투',
       to: ['안녕하세요~', '안녕하세요~', '안녕하세요? 어? 어...'] },
+    { k: '안\\s*감사합니다|감사하지\\s*않습니다|감사하지\\s*않아요', note: '부정어 ‘안’을 붙이는 억지 부정형',
+      to: [null, '안 감사합니다', '안감사!'] },
     { k: '(?:대단히|정말|진짜)\\s*감사합니다|감사합니다|감사해요|고맙습니다|고마워요|감사드립니다', note: '‘왕-’을 붙이면 최고급 감사',
       to: [null, '왕감사', '왕감사!'] },
     { k: '죄송하지만|미안하지만', note: '부정어 ‘안’을 앞에 붙이는 문법', to: [null, '죄송 안 합니다만', '안 죄송해!'] },
@@ -591,6 +613,8 @@ footer p { margin: 0 0 4px; font-size: 11.5px; color: var(--faint); line-height:
     { k: '아버지|아버님', note: '가족 호칭은 한자어로', to: [null, '부친', '부친'] },
     { k: '어이없(?:다|어요|네요|습니다|는|게|지|어서)?|기가\\s*막히(?:다|네요|지)?|기가\\s*차(?:다|네요|지)?|황당하(?:다|네요|지|게|다가)?|놀라웠(?:다|어요|네요)?|놀랍(?:다|네요|습니다)?',
       note: '단독 문서까지 있는 케인 감탄사', to: [null, '아이고난!', '아이고난!'] },
+    { k: '짜증나는', note: '정신 사나운 것 앞에 ‘개-’를 붙입니다 (개짜증나는 AI)', minLevel: 1,
+      to: [null, '개짜증나는', '개짜증나는'] },
     { k: '화가\\s*(?:많이\\s*|엄청\\s*|아주\\s*)?(?:나셨어요|나셨습니다|나셨다|났어요|났습니다|났다|나서|나니|나요|난다|나|났)|화났(?:어요|다|네요)?|열받(?:아|았어요|았다|네요)?|빡치(?:네요|다|고|지)?|짜증이?\\s*나(?:요|다|네요|고|지)?|화가\\s*납니다|화가\\s*나요|화가\\s*나서|화가\\s*나니',
       note: '케인 화남의 최고 단계는 ‘극대노’', to: [null, '짜증나!', '극대노! 오메가 케인 각이다!'] },
     { k: '재미있었(?:다|어요|네요|습니다)?|재미있(?:다|어요|네요|습니다|고|지)?|재밌었(?:다|어요|네요)?|재밌(?:다|어|어요|네|네요)?|웃기(?:다|네요|고|지)?|신나(?:다|요|네요)?',
@@ -605,8 +629,11 @@ footer p { margin: 0 0 4px; font-size: 11.5px; color: var(--faint); line-height:
     { k: '알겠습니다|알겠어요|알겠어', note: '수습 멘트 ‘그래요~’', to: [null, '그래요~', '그래요~ 알겠습니다'] },
     { k: '이\\s*사람들', note: '이 → 아 모음 바꿈', to: [null, '아사람들', '아사람들'] },
     { k: '이\\s*사람', note: '이 → 아 모음 바꿈', to: [null, '아사람', '아사람'] },
+    { k: '이게\\s*뭐(?:야|냐)', note: '어이없을 때 나오는 리액션', minLevel: 1,
+      to: [null, '이게 뭐야 이게 인마!', '이게 뭐야 이게 인마!'] },
+    { k: '이것|이곳|이쪽|이분', note: '지시어 이 → 아', ia: true, to: [null, null, null] },
     { k: '([가-힣]+)하는\\s*사람', note: '사람 → 맨', to: [null, '$1맨', '$1맨'] },
-    { k: '이거|이건|이게|이걸|이런|이렇게', note: '지시어도 이 → 아', to: [null, null, null] },
+    { k: '이거|이건|이게|이걸|이런|이렇게', note: '지시어도 이 → 아', ia: true, to: [null, null, null] },
     { k: '아주|매우|엄청', note: '강조는 ‘왕-’', to: [null, '왕', '왕'] },
     { k: '대단한', note: '최고 칭찬은 ‘레전드’', to: [null, '레전드급인', '레전드급인'] },
     { k: '대단하(?:다|네요|습니다|고|지)', note: '최고 칭찬은 ‘레전드’', to: [null, '레전드다', '레전드!'] },
@@ -616,11 +643,53 @@ footer p { margin: 0 0 4px; font-size: 11.5px; color: var(--faint); line-height:
     { k: '고민', note: '케인의 고민 코너 이름', to: [null, '고민 상담', '고민 상담'] },
     { k: '실수', note: '게임 중 도박 플레이는 ‘실험’', to: [null, '실험', '실험'] },
     { k: '정말|진짜', note: '강조는 ‘진짜’', to: [null, '진짜', '진짜'] },
-    { k: '죽여\\s*버리고\\s*싶(?:다|어요|습니다)?|죽이고\\s*싶(?:다|어요|습니다)?', note: '케인의 살인예고', to: [null, '죽여 버리고 싶다', '죽여 버려야겠다!'] }
+    { k: '죽여\\s*버리고\\s*싶(?:다|어요|습니다)?|죽이고\\s*싶(?:다|어요|습니다)?', note: '케인의 살인예고', to: [null, '죽여 버리고 싶다', '죽여 버려야겠다!'] },
+
+    /* ---- 사전에서 찾은 말장난·치환 규칙 (12-07 추가) ---- */
+    { k: '코카콜라', note: '몬더그린: 콜라의 코도 -3000', to: ['-3000카-3000라', '-3000카-3000라', '-3000카-3000라'] },
+    { k: '스틱|곰팡이|의자|바퀴벌레|느타리|크리스\\s*등신대', note: '이름 뒷글자를 한 번 더 쓰고 ~님 (케인인식 작명법)', minLevel: 1,
+      to: [null, null, null],
+      fn: (m) => ({ '스틱': '스틱틱님', '곰팡이': '곰팡팡님', '의자': '의자자님', '바퀴벌레': '바퀴퀴님', '느타리': '느타리리님' }[m] || '크리스스님') },
+    { k: '김건모', note: '노래방 밈: 김건모 → 케건모', to: [null, '케건모', '케건모'] },
+    { k: '김범수', note: '노래방 밈: 김범수 → 케범수', to: [null, '케범수', '케범수'] },
+    { k: '가나다라마바사|가나다(?:가나다)*', note: '몬더그린: 가나다 → 고노도', to: [null, '고노도고노도고노도', '고노도고노도고노도!'] },
+    { k: '드로우\\s*게임', note: '몬더그린: 드로우 게임 → 드러운 케인', to: [null, '드러운 케인', '드러운 케인'] },
+    { k: '금지', note: '발음이 ‘검지’로 들려서 시청자들은 검지로 쓵니다', minLevel: 1,
+      to: [null, '검지', '검지!'] },
+    { k: '너무\\s*힘들(?:다|어요|음)|너무\\s*힘듦', note: '두 글자 약칭: 너무 힘듦 → 넘힘',
+      to: [null, '넘힘', '넘힘!'] },
+    { k: '다시\\s*도전(?:하다|한다|할게요|해요)?', note: '두 글자 약칭: 다시 도전 → 다도',
+      to: [null, '다도', '다도!'] },
+    { k: '올해\\s*안에', note: '‘올해 안에’를 받아치는 말', to: [null, '올해 안 해', '올해 안 해!'] },
+    { k: '(?:아주|엄청|정말|진짜)\\s*빠르(?:다|게|고)|빠르게|빨리', note: '속도의 대명사, 마하 9', minLevel: 2,
+      to: [null, null, '마하 9'] },
+    { k: '미쳤(?:다|어|습니다|어요|네요)', note: '고퀄 케인물에 대한 극찬', minLevel: 1,
+      to: [null, '미쳤나 봐!', '미쳤나 봐!'] },
+    { k: '고액\\s*도네|만\\s*원\\s*이상\\s*도네|만\\s*원\\s*도네', note: '‘왕-’을 붙인 고액 후원', to: [null, '왕도네', '왕도네!'] },
+    { k: '만\\s*원(?!\\s*(?:이상|짜리|도네))', note: '‘왕-’을 붙인 만 원', minLevel: 2, to: [null, null, '왕만원'] },
+    { k: '2티어\\s*구독|2단계\\s*구독', note: '2티어 구독은 중산층 구독', to: [null, '중산층 구독', '중산층 구독'] },
+    { k: '3티어\\s*구독|3단계\\s*구독', note: '3티어 구독은 왕부자 구독', to: [null, '왕부자 구독', '왕부자 구독'] },
+    { k: '구독', note: '구독 리액션은 ‘뽕뽕’', minLevel: 1, to: [null, '구독 뽕뽕', '구독 뽕뽕!'] },
+    { k: '돈이\\s*없(?:다|어요|습니다)|거지(?:다|예요)', note: '코 때문에 깎여 파산', to: [null, '파산', '파산!'] },
+    { k: '한꺼번에\\s*감사', note: '몰아서 하는 감사', to: [null, '일괄 감사', '일괄 감사'] },
+    { k: '아이고(?!난|오)|아이쿠', note: '케인의 대표 감탄사', minLevel: 2, to: [null, null, '아이고난!'] },
+    { k: '한\\s*덩어리|뭉치', note: '한 덩어리는 뭉탱이', to: [null, '뭉탱이', '뭉탱이'] },
+    { k: 'ㅋㅋㅋ+|하하하+|호호호+', note: '뭉탱이 밈의 웃음소리, 유링게슝', to: [null, '유링게슝', '유링게슝'] }
   ];
 RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
 
   const M1 = '\u0001', M2 = '\u0002';
+  const MASK_SPLIT = /(\u0001[^\u0002]*\u0002)/;
+
+  /* 코 연속 → -3000 규칙에서 ‘코’가 낱말의 일부로만 쓰이는 단어들
+     (코딩, 코트처럼 밈과 상관없는 일상어는 건드리지 않습니다) */
+  const CORE_EXCEPT = ['코딩', '코드', '코트', '코너', '코스', '코치', '코미디', '코인', '코알라', '코뿔소', '코르크', '코밑', '코피', '코언어'];
+  const CORE_EXCEPT_HEAD = new RegExp('^(?:' + CORE_EXCEPT.join('|') + ')');
+
+  /* 이미 치환된 부분(\u0001…\u0002)은 다음 규칙이 건드리지 않게 건너뜁니다 */
+  function replaceOutside(s, re, cb) {
+    return s.split(MASK_SPLIT).map((chunk, i) => (i % 2 ? chunk : chunk.replace(re, cb))).join('');
+  }
 
   function fixParticle(word, p) {
     if (!p) return '';
@@ -628,9 +697,15 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
     let w = word.replace(/[~!?.,"'”’)\]]+$/, '');
     const ch = w.slice(-1);
     const c = ch.codePointAt(0);
-    if (!c || c < 0xAC00 || c > 0xD7A3) return p;
-    const has = (c - 0xAC00) % 28 !== 0;
-    const jong = (c - 0xAC00) % 28;
+    let has, jong;
+    if (ch >= '0' && ch <= '9') {
+      has = '013678'.includes(ch);   // 0(영) 1(일) 3(삼) 6(육) 7(칠) 8(팔)은 받침이 있다
+      jong = has ? 1 : 0;
+    } else if (!c || c < 0xAC00 || c > 0xD7A3) return p;
+    else {
+      has = (c - 0xAC00) % 28 !== 0;
+      jong = (c - 0xAC00) % 28;
+    }
     switch (p) {
       case '이': case '가': return has ? '이' : '가';
       case '은': case '는': return has ? '은' : '는';
@@ -646,10 +721,11 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
     let s = sentence;
     for (const r of RULES) {
       let hit = 0, from = '', to = '';
-      s = s.replace(r.re, (m) => {
-        let out = r.to[level];
+      s = replaceOutside(s, r.re, (m) => {
+        if (r.minLevel && level < r.minLevel) return M1 + m + M2;
+        let out = r.fn ? r.fn(m) : r.to[level];
         if (out == null) {
-          if (r.k.indexOf('이거|이건') === 0) out = m.replace(/^이/, '아');
+          if (r.ia) out = m.replace(/^이/, '아');
           else return M1 + m + M2;
         }
         if (out === m) return M1 + m + M2;
@@ -660,6 +736,20 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
       });
       if (hit) notes.push({ from, to, note: r.note, n: hit });
     }
+
+    /* -3000 규칙: 코가 연속으로 나오면 나온 만큼 곱절 (코 → -3000, 코코볼 → -6000볼) */
+    let kn = 0, kFrom = '', kTo = '';
+    s = s.replace(new RegExp('(\u0001[^\u0002]*\u0002)|(' + CORE_EXCEPT.join('|') + ')|(코+)', 'g'),
+      (all, masked, except, run) => {
+        if (masked) return masked;
+        if (except) return M1 + except + M2;
+        kn++;
+        const minus = '-' + (3000 * run.length);
+        if (!kFrom) { kFrom = run; kTo = minus; }
+        return M1 + minus + M2;
+      });
+    if (kn) notes.push({ from: kFrom, to: kTo, note: '코 연속 → -3000×N (코 1글자 = -3000원)', n: kn });
+
     s = s.replace(new RegExp(M1 + '([^' + M2 + ']*)' + M2 + '(이랑|랑|으로|로|이|가|은|는|을|를|과|와)?', 'g'),
       (all, word, p) => M1 + word + M2 + fixParticle(word, p));
     return s.split(M1).join('').split(M2).join('');
@@ -755,7 +845,17 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
     '잤어...': '잤어...', '클로버': '클로버(해킹 사건)', '그 짤': '그 짤',
     '아거': '이거', '아게': '이게', '아건': '이건', '아걸': '이걸', '아런': '이런', '아렇게': '이렇게',
     '조용~': '조용히 해', '케인아 영양제 먹어라': '케인에게 영양제를 먹으라고 놀리는 말',
-    '아사람들': '이 사람들', '아사람 논란있는분 아닌가요?': '이 사람 논란 있는 분 아닌가요?'
+    '아사람들': '이 사람들', '아사람 논란있는분 아닌가요?': '이 사람 논란 있는 분 아닌가요?',
+    /* 12-07 추가: 새로 구현한 치환 규칙의 반대 방향 */
+    '아것': '이것', '아곳': '이곳', '아쪽': '이쪽', '아분': '이분',
+    '검지': '금지', '넘힘': '너무 힘듦', '다도': '다시 도전', '올해 안 해': '올해 안에',
+    '고노도': '가나다(사운드 테스트)', '고노도고노도고노도': '가나다가나다가나다',
+    '드러운 케인': '드로우 게임', '케건모': '김건모 노래방', '케범수': '김범수 노래방',
+    '마하 9': '빠르다', '왕도네': '고액 후원(만 원 이상)', '왕만원': '만 원',
+    '뽕뽕': '구독', '구독 뽕뽕': '구독', '중산층 구독': '2티어 구독', '왕부자 구독': '3티어 구독',
+    '개짜증나는': '짜증나는', '일괄 감사': '한꺼번에 감사', '미쳤나 봐!': '미쳤네!',
+    '스틱틱님': '스틱(조이스틱)', '곰팡팡님': '곰팡이', '의자자님': '의자(방송 의자)',
+    '크리스스님': '각성 크리스 등신대', '바퀴퀴님': '바퀴벌레', '느타리리님': '느타리(의자 팔걸이)'
   };
 
   /* 파생형: 사전 425개에는 넣지 않고 매칭·설명에만 쓰는 항목 */
@@ -769,7 +869,24 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
     '극대노': { c: 'viewer', d: "화가 극도로 난 상태. 오메가 케인과 함께 쓴다." },
     '빅재미': { c: 'habit', d: "큰 웃음. 아주 재미있는 상황을 가리킨다." },
     '유링게슝': { c: 'doc', d: "뭉탱이 밈에서 나온 웃음소리." },
-    '조용~': { c: 'react', d: "‘조용히 해’를 짧게 줄인 수습 멘트." }
+    '조용~': { c: 'react', d: "‘조용히 해’를 짧게 줄인 수습 멘트." },
+    /* 12-07 추가: 사전에는 없는 새 규칙 결과물 */
+    '아것': { c: 'viewer', d: '‘이것’의 모음 변주. 이 → 아.' },
+    '아곳': { c: 'viewer', d: '‘이곳’의 모음 변주. 이 → 아.' },
+    '아쪽': { c: 'viewer', d: '‘이쪽’의 모음 변주. 이 → 아.' },
+    '아분': { c: 'viewer', d: '‘이분’의 모음 변주. 이 → 아.' },
+    '검지': { c: 'habit', d: '‘금지’가 검지로 들리는 몬더그린. 억지로 막을 때 쓴다.' },
+    '넘힘': { c: 'habit', d: '두 글자 약칭. 너무 힘듦 → 넘힘.' },
+    '다도': { c: 'habit', d: '두 글자 약칭. 다시 도전 → 다도.' },
+    '고노도': { c: 'habit', d: '사운드 테스트의 가나다가 고노도로 들리는 몬더그린.' },
+    '고노도고노도고노도': { c: 'habit', d: '사운드 테스트에서 가나다 대신 나오는 고노도.' },
+    '왕도네': { c: 'react', d: '‘왕-’을 붙인 고액 후원. 만 원이 넘어가는 도네.' },
+    '왕만원': { c: 'habit', d: '‘왕-’을 붙인 만 원. 큰돈처럼 부를 때.' },
+    '뽕뽕': { c: 'react', d: '구독 리액션. X개월 구독 뽕뽕.' },
+    '구독 뽕뽕': { c: 'react', d: '구독 리액션. X개월 구독 뽕뽕.' },
+    '중산층 구독': { c: 'react', d: '2티어 구독을 부르는 말.' },
+    '왕부자 구독': { c: 'react', d: '3티어 구독을 부르는 말.' },
+    '개짜증나는': { c: 'react', d: '정신 사나운 AI·쇼츠 앞에 붙이는 말. 개짜증나는 AI.' }
   };
   Object.keys(DERIVED).forEach(t => {
     if (!BY_TERM.has(t)) BY_TERM.set(t, { i: -1, t, c: DERIVED[t].c, s: '', d: DERIVED[t].d, x: '', a: [] });
@@ -785,7 +902,13 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
     ['영도', '영도'], ['빅재미', '빅재미'], ['왕감사', '왕감사'], ['안 죄송해', '안 죄송해'],
     ['꼽표', '꼽표'], ['아거', '아거'], ['아게', '아거'], ['아건', '아거'], ['아걸', '아거'],
     ['방제', '방제'], ['자~', '자!'], ['유링게슝', '유링게슝'], ['유링게숭', '유링게슝'],
-    ['극대노', '극대노'], ['조용~', '조용~'], ['케인아 영양제 먹어라', '케인아 영양제 먹어라']
+    ['극대노', '극대노'], ['조용~', '조용~'], ['케인아 영양제 먹어라', '케인아 영양제 먹어라'],
+    /* 12-07 추가 */
+    ['아것', '아것'], ['아곳', '아곳'], ['아쪽', '아쪽'], ['아분', '아분'], ['검지', '검지'],
+    ['넘힘', '넘힘'], ['다도', '다도'], ['고노도', '고노도'], ['고노도고노도고노도', '고노도고노도고노도'],
+    ['왕도네', '왕도네'], ['왕만원', '왕만원'], ['뽕뽕', '뽕뽕'], ['구독 뽕뽕', '구독 뽕뽕'],
+    ['중산층 구독', '중산층 구독'], ['왕부자 구독', '왕부자 구독'], ['개짜증나는', '개짜증나는'],
+    ['아이고난', '아이고난']
   ];
 
   const IDX = new Map();
@@ -848,7 +971,34 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
   function toStd(raw) {
     const text = raw.replace(/\s+/g, ' ').trim();
     if (!text) return { text: '', matches: [], plain: '' };
-    const matches = findMatches(text);
+    let matches = findMatches(text).filter(m => !/^-\d+$/.test(m.key));
+
+    /* -3000 규칙 양방향: -6000볼 → 코코볼, 코코볼 → 코코 (-6000)볼 */
+    const MINUS3000 = BY_TERM.get('-3000');
+    const extra = [];
+    const NUM_RE = /-\s?(\d{1,6})/g;
+    let nm;
+    while ((nm = NUM_RE.exec(text))) {
+      const n = +nm[1];
+      if (n < 3000 || n > 30000 || n % 3000 !== 0) continue;
+      const start = nm.index, end = start + nm[0].length;
+      if (matches.some(m => start < m.end && m.start < end)) continue;
+      extra.push({ key: '-' + n, entry: MINUS3000, gloss: '코'.repeat(n / 3000), start, end, minus: n });
+    }
+    const RUN_RE = /코+/g;
+    let rm;
+    while ((rm = RUN_RE.exec(text))) {
+      const start = rm.index, end = start + rm[0].length;
+      if (CORE_EXCEPT_HEAD.test(text.slice(start))) continue;
+      const cap = matches.find(m => start < m.end && m.start < end);
+      if (cap) {
+        if (cap.key === '코') { cap.entry = MINUS3000; cap.gloss = rm[0]; cap.corun = rm[0].length; cap.plus = 3000 * rm[0].length; }
+        continue;
+      }
+      extra.push({ key: rm[0], entry: MINUS3000, gloss: rm[0] + ' (-' + (3000 * rm[0].length) + ')', start, end, corun: rm[0].length });
+    }
+    if (extra.length) matches = matches.concat(extra).sort((a, b) => a.start - b.start);
+
     let out = '';
     let cursor = 0;
     for (const m of matches) {
@@ -888,7 +1038,8 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
     { std: '그 영상 후원은 싫어요.', kane: '그 영도는 꼽표!', tags: ['영도', '꼽표'] },
     { std: '알겠습니다. 다음에 더 잘할게요.', kane: '그래요~ 다음에 더 잘할게요~', tags: ['그래요~'] },
     { std: '이거 진짜 어이없다.', kane: '아거 진짜 아이고난!', tags: ['아거', '아이고난'] },
-    { std: '실례지만 조용히 해 주시겠어요?', kane: '실례가 될 수 있어요~ 조용~', tags: ['조용~'] }
+    { std: '실례지만 조용히 해 주시겠어요?', kane: '실례가 될 수 있어요~ 조용~', tags: ['조용~'] },
+    { std: '코코볼 먹고 코카콜라 마셨다.', kane: '-6000볼 먹고 -3000카-3000라 마셨다.', tags: ['-3000'] }
   ];
 
   /* ===========================================================
@@ -927,8 +1078,8 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
 
   function renderExamples() {
     const picks = state.dir === 'toKane'
-      ? [EXAMPLES[1], EXAMPLES[2], EXAMPLES[5], EXAMPLES[8]]
-      : [EXAMPLES[0], EXAMPLES[3], EXAMPLES[6], EXAMPLES[10]];
+      ? [EXAMPLES[1], EXAMPLES[12], EXAMPLES[2], EXAMPLES[5]]
+      : [EXAMPLES[12], EXAMPLES[0], EXAMPLES[3], EXAMPLES[10]];
     $('#examples').innerHTML = picks.map(p => {
       const t = state.dir === 'toKane' ? p.std : p.kane;
       return `<button type="button" data-fill="${esc(t)}" title="${esc(t)}">${esc(t.length > 18 ? t.slice(0, 18) + '…' : t)}</button>`;
@@ -983,6 +1134,15 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
       </details>`;
   }
 
+  function ruleNotes(r) {
+    const mn = r.matches.filter(m => m.minus);
+    const cr = r.matches.filter(m => m.corun);
+    let html = '';
+    if (mn.length) html += `<p class="rule-note">-3000 규칙 · ${mn.map(m => `‘${esc(m.key)}’ = ‘${esc(m.gloss)}’`).join(' · ')}<span>코 1글자에 -3000원, 연속이면 곱절.</span></p>`;
+    if (cr.length) html += `<p class="rule-note">-3000 규칙 · ${cr.map(m => `‘${esc(m.key)}’ = ‘-${3000 * m.corun}’`).join(' · ')}<span>코 1글자에 -3000원. ‘코코볼’은 ‘-6000볼’.</span></p>`;
+    return html;
+  }
+
   function renderStdNotes(r) {
     const covered = r.matches.reduce((a, m) => a + m.key.length, 0);
     const pct = r.text.length ? Math.round(covered / r.text.length * 100) : 0;
@@ -993,8 +1153,15 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
     $('#result').innerHTML = `
       <div class="note" style="padding-bottom:14px">
         <div style="padding:12px 0 0;font-size:13px;color:var(--dim)">잡아낸 코언어 <b style="color:var(--ink)">${r.matches.length}</b>개 · 글자의 ${pct}%</div>
+        ${ruleNotes(r)}
         <div class="chips">
-          ${r.matches.map((m, i) => `<button type="button" class="chip" data-mi="${i}">${esc(m.key)}<span class="cat">${esc(m.gloss && m.gloss !== m.key ? m.gloss : CAT[m.entry.c].label)}</span></button>`).join('')}
+          ${r.matches.map((m, i) => {
+            let main = m.key, sub;
+            if (m.minus) { main = m.gloss; sub = '-' + m.minus + ' 규칙'; }
+            else if (m.corun) { main = m.key; sub = '-' + (3000 * m.corun); }
+            else sub = m.gloss && m.gloss !== m.key ? m.gloss : CAT[m.entry.c].label;
+            return `<button type="button" class="chip" data-mi="${i}">${esc(main)}<span class="cat">${esc(sub)}</span></button>`;
+          }).join('')}
         </div>
       </div>`;
     $$('#result .chip').forEach(b => { b.onclick = () => openSheet(r.matches[+b.dataset.mi].entry); });
