@@ -9,11 +9,11 @@
 
 ## 구성
 
-- `index.html` — 스타일·스크립트·사전 데이터가 모두 들어 있는 단일 파일. 열면 바로 동작합니다.
-- `preview.html` — 데스크톱/모바일 폭 미리보기용 임시 페이지.
+`index.html` — 스타일·스크립트·사전 데이터가 모두 들어 있는 단일 파일. 열면 바로 동작합니다.
 
 ## 출처
 
 원문 출처: [나무위키 케인(인터넷 방송인)/밈](https://namu.wiki/w/%EC%BC%80%EC%9D%B8(%EC%9D%B8%ED%84%B0%EB%84%B7%20%EB%B0%A9%EC%86%A1%EC%9D%B8)/%EB%B0%88) · [CC BY-NC-SA 2.0 KR](https://creativecommons.org/licenses/by-nc-sa/2.0/kr/) · [kanetv.men](https://kanetv.men/type:original) 참고.
 
 사전 데이터는 위 라이선스를 따릅니다. 케인 방송과 관계없는 비영리 팬 도구입니다.
+
