@@ -244,7 +244,10 @@ textarea#input::placeholder { color: #6b625b; }
 }
 .search input::placeholder { color: #6b625b; }
 
-.cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.cats { display: flex; gap: 6px; flex-wrap: wrap; padding-bottom: 4px; }
+@media (max-width: 780px) {
+  .cats { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+}
 .cats::-webkit-scrollbar { display: none; }
 .cats button {
   appearance: none; white-space: nowrap; cursor: pointer;
@@ -576,7 +579,7 @@ footer p { margin: 0 0 4px; font-size: 11.5px; color: var(--faint); line-height:
      =========================================================== */
   const RULES = [
     { k: '안녕하세요|안녕하십니까|안녕하세용', note: '인사 뒤에 ‘어?’를 붙입니다',
-      to: ['안녕하세요~', '안녕하세요~ 어?', '안녕하세요? 어? 어...'] },
+      to: ['안녕하세요~', '안녕하세요~', '안녕하세요? 어? 어...'] },
     { k: '(?:대단히|정말|진짜)\\s*감사합니다|감사합니다|감사해요|고맙습니다|고마워요|감사드립니다', note: '‘왕-’을 붙이면 최고급 감사',
       to: [null, '왕감사', '왕감사!'] },
     { k: '죄송하지만|미안하지만', note: '부정어 ‘안’을 앞에 붙이는 문법', to: [null, '죄송 안 합니다만', '안 죄송해!'] },
