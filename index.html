@@ -405,7 +405,7 @@ footer p { margin: 0 0 4px; font-size: 11.5px; color: var(--faint); line-height:
             </button>
           </div>
           <div class="out-body" id="output" aria-live="polite">
-            <p class="out-empty">왼쪽에 문장을 쓰면 여기에 바로 번역돼요.</p>
+            <p class="out-empty">문장을 쓰면 여기에 바로 번역돼요.</p>
           </div>
           <div class="pane-foot">
             <button class="linkbtn" id="swap" type="button">
@@ -859,7 +859,7 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
     let plain = out;
     FILLERS.forEach(re => { plain = plain.replace(re, ' '); });
     plain = plain
-      .replace(/(감사|실험|고민|레전드) (?=하)/g, '$1')
+      .replace(/(감사|실험|고민|레전드) (?=[하한])/g, '$1')
       .replace(/~+/g, '')
       .replace(/\s+/g, ' ')
       .replace(/\s+([,.!?])/g, '$1')
@@ -990,7 +990,7 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
       <div class="note" style="padding-bottom:14px">
         <div style="padding:12px 0 0;font-size:13px;color:var(--dim)">잡아낸 코언어 <b style="color:var(--ink)">${r.matches.length}</b>개 · 글자의 ${pct}%</div>
         <div class="chips">
-          ${r.matches.map((m, i) => `<button type="button" class="chip" data-mi="${i}">${esc(m.key)}<span class="cat">${esc(m.gloss || CAT[m.entry.c].label)}</span></button>`).join('')}
+          ${r.matches.map((m, i) => `<button type="button" class="chip" data-mi="${i}">${esc(m.key)}<span class="cat">${esc(m.gloss && m.gloss !== m.key ? m.gloss : CAT[m.entry.c].label)}</span></button>`).join('')}
         </div>
       </div>`;
     $$('#result .chip').forEach(b => { b.onclick = () => openSheet(r.matches[+b.dataset.mi].entry); });
