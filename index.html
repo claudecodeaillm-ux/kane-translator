@@ -1270,17 +1270,37 @@ RULES.forEach(r => { r.re = new RegExp(r.k, 'g'); });
   const CHO_RE = /^[ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ]+$/;
   const norm = s => s.toLowerCase().replace(/\s+/g, '');
 
+  function score(e, q, nq, isCho) {
+    const t = norm(e.t);
+    if (isCho) {
+      if (chosung(e.t) === q) return 100;
+      if (chosung(e.t).startsWith(q)) return 80;
+      if (chosung(e.t).includes(q)) return 60;
+      if ((e.a || []).some(a => chosung(a) === q)) return 55;
+      if ((e.a || []).some(a => chosung(a).includes(q))) return 40;
+      return 10;
+    }
+    if (t === nq) return 100;
+    if (t.startsWith(nq)) return 80;
+    if (t.includes(nq)) return 60;
+    if ((e.a || []).some(a => norm(a) === nq)) return 55;
+    if ((e.a || []).some(a => norm(a).includes(nq))) return 40;
+    return 10;
+  }
+
   function filtered() {
     const q = state.query.trim();
     const nq = norm(q);
     const isCho = q && CHO_RE.test(q);
-    return ENTRIES.filter(e => {
+    const list = ENTRIES.filter(e => {
       if (state.cat !== 'all' && e.c !== state.cat) return false;
       if (!q) return true;
       if (isCho) return chosung(e.t).includes(q) || (e.a || []).some(a => chosung(a).includes(q));
       const hay = [e.t, ...(e.a || []), e.d].join(' ');
       return norm(hay).includes(nq) || (e.a || []).some(a => a.includes(q));
     });
+    if (!q) return list;
+    return list.map(e => [score(e, q, nq, isCho), e]).sort((a, b) => b[0] - a[0] || a[1].i - b[1].i).map(x => x[1]);
   }
 
   function renderList() {
