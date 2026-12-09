@@ -589,7 +589,10 @@ details.full[open] summary::after { content: "⌃"; }
         '<a class="btn-line" href="' + searchUrl(e.t) + '" target="_blank" rel="noopener noreferrer">유튜브 검색</a>' +
       '</div>';
 
-    $('#sheet').classList.add('open');
+    const sh = $('#sheet');
+    sh.classList.add('open');
+    sh.removeAttribute('aria-hidden');
+    try { sh.inert = false; } catch (e) {}
     $('#sheet-back').classList.add('open');
     document.body.style.overflow = 'hidden';
     $('#sheet-body').scrollTop = 0;
@@ -598,7 +601,10 @@ details.full[open] summary::after { content: "⌃"; }
   }
 
   function closeSheet() {
-    $('#sheet').classList.remove('open');
+    const sh = $('#sheet');
+    sh.classList.remove('open');
+    sh.setAttribute('aria-hidden', 'true');
+    try { sh.inert = true; } catch (e) {}
     $('#sheet-back').classList.remove('open');
     document.body.style.overflow = '';
     current = null;
@@ -694,6 +700,9 @@ details.full[open] summary::after { content: "⌃"; }
     renderCats();
     bind();
     render();
+    const sh = $('#sheet');
+    sh.setAttribute('aria-hidden', 'true');
+    try { sh.inert = true; } catch (e) {}
     // 상세 시트 접근성: 초점 이동
     const obs = new MutationObserver(() => {
       if ($('#sheet').classList.contains('open')) $('#sheet-close').focus({ preventScroll: true });
