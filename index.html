@@ -590,9 +590,12 @@ details.full[open] summary::after { content: "⌃"; }
       '</div>';
 
     const sh = $('#sheet');
-    sh.classList.add('open');
+    clearTimeout(hideTimer);
+    sh.hidden = false;
     sh.removeAttribute('aria-hidden');
     try { sh.inert = false; } catch (e) {}
+    void sh.offsetWidth;
+    sh.classList.add('open');
     $('#sheet-back').classList.add('open');
     document.body.style.overflow = 'hidden';
     $('#sheet-body').scrollTop = 0;
@@ -600,11 +603,14 @@ details.full[open] summary::after { content: "⌃"; }
     if (c) c.addEventListener('click', () => copy(e.t));
   }
 
+  let hideTimer;
   function closeSheet() {
     const sh = $('#sheet');
     sh.classList.remove('open');
     sh.setAttribute('aria-hidden', 'true');
     try { sh.inert = true; } catch (e) {}
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { if (!sh.classList.contains('open')) sh.hidden = true; }, 260);
     $('#sheet-back').classList.remove('open');
     document.body.style.overflow = '';
     current = null;
@@ -701,6 +707,7 @@ details.full[open] summary::after { content: "⌃"; }
     bind();
     render();
     const sh = $('#sheet');
+    sh.hidden = true;
     sh.setAttribute('aria-hidden', 'true');
     try { sh.inert = true; } catch (e) {}
     // 상세 시트 접근성: 초점 이동
